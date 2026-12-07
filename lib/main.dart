@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:zph_project/data/post_repository.dart';
 import 'package:zph_project/screens/home_screen.dart';
 import 'package:zph_project/screens/list_screen.dart';
 import 'package:zph_project/screens/post_screen.dart';
 import 'package:zph_project/screens/about_screen.dart';
 
-void main() => runApp(const BlogApp());
+void main() {
+  // 全 App 深色主题：iOS 状态栏图标用浅色，避免黑色文字/图标在深色栏上看不清
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+  ));
+  runApp(const BlogApp());
+}
 
 class BlogApp extends StatelessWidget {
   const BlogApp({super.key});

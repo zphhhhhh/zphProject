@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart' hide NavigationBar;
-import '../widgets/navigation_bar.dart';
+import '../widgets/navigation_bar.dart' show NavigationBar, StatusBarSpacer;
 
 /// 关于页：移植原 about.html 的个人介绍内容。
 class AboutScreen extends StatelessWidget {
@@ -7,7 +7,6 @@ class AboutScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isWide = MediaQuery.sizeOf(context).width >= 900;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -19,54 +18,58 @@ class AboutScreen extends StatelessWidget {
         ),
         child: Column(
           children: [
+            const StatusBarSpacer(),
             const NavigationBar(),
             Expanded(
               // ListView 占满全宽,滚动条贴屏幕右缘;宽度约束放在内容层。
-              child: ListView(
-                padding: const EdgeInsets.all(24),
-                children: [
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 800),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _Section(
-                            title: '关于我',
-                            lines: [
-                              'iOS开发、前端入门程序员',
-                              '技术栈基本都是前端',
-                              '希望JavaScript一统天下吧哈哈哈',
-                            ],
-                            chips: ['Swift 4.2', 'Objective-C'],
-                          ),
-                          _Section(
-                            title: '生活',
-                            lines: [
-                              '动漫宅，游戏宅',
-                              'Dota 从 2009 年一直到现在变成云玩家',
-                              'switch 轻度玩家，可能还是不习惯任豚的画风',
-                              '游戏 3D 眩晕症患者',
-                            ],
-                          ),
-                          _Section(
-                            title: '社交',
-                            lines: [
-                              'GitHub：佛系 demo 开发',
-                              '掘金：没有能够上台面的分享',
-                              '微博：心灵鸡汤博主',
-                            ],
-                          ),
-                          _Section(
-                            title: '个人 app',
-                            lines: ['CatIdent — 开发中...'],
-                          ),
-                          const SizedBox(height: 64),
-                        ],
+              child: SafeArea(
+                top: false,
+                child: ListView(
+                  padding: const EdgeInsets.all(24),
+                  children: [
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 800),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _Section(
+                              title: '关于我',
+                              lines: [
+                                'iOS开发、前端入门程序员',
+                                '技术栈基本都是前端',
+                                '希望JavaScript一统天下吧哈哈哈',
+                              ],
+                              chips: ['Swift 4.2', 'Objective-C'],
+                            ),
+                            _Section(
+                              title: '生活',
+                              lines: [
+                                '动漫宅，游戏宅',
+                                'Dota 从 2009 年一直到现在变成云玩家',
+                                'switch 轻度玩家，可能还是不习惯任豚的画风',
+                                '游戏 3D 眩晕症患者',
+                              ],
+                            ),
+                            _Section(
+                              title: '社交',
+                              lines: [
+                                'GitHub：佛系 demo 开发',
+                                '掘金：没有能够上台面的分享',
+                                '微博：心灵鸡汤博主',
+                              ],
+                            ),
+                            _Section(
+                              title: '个人 app',
+                              lines: ['CatIdent — 开发中...'],
+                            ),
+                            const SizedBox(height: 64),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],

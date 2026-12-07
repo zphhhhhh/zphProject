@@ -66,7 +66,10 @@ class PostRepository {
     final cached = _contentCache[path];
     if (cached != null) return cached;
 
-    final content = await _bundle.loadString(path);
+    final raw = await _bundle.loadString(path);
+    // 部分老文章正文里用了 HTML <img> 标签,flutter_markdown 不渲染 HTML,
+    // 统一转成标准 Markdown 图片语法再交给 MarkdownBody。
+    final content = _normalizeMarkdown(raw);
     _contentCache[path] = content;
     return content;
   }
@@ -78,6 +81,19 @@ class PostRepository {
       if (entry.post.title == title) return entry;
     }
     return null;
+  }
+
+  /// 把正文里残留的 HTML <img> 标签转成 Markdown 图片语法。
+  static final RegExp _htmlImg = RegExp(
+    r"""<img\s[^>]*?src\s*=\s*["']?([^"' >]+)["']?[^>]*>""",
+    caseSensitive: false,
+  );
+
+  String _normalizeMarkdown(String raw) {
+    return raw.replaceAllMapped(_htmlImg, (m) {
+      final src = m.group(1)!;
+      return '![]($src)';
+    });
   }
 
   PostEntry _parseEntry(dynamic raw) {

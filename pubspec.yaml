@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_markdown: ^0.6.18
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
@@ -21,5 +22,14 @@ flutter:
   assets:
     - assets/
     - assets/article_imgs/
+    - assets/article_imgs/190202/
+    - assets/article_imgs/190306/
+    - assets/article_imgs/190604/
+    - assets/article_imgs/190615/
+    - assets/article_imgs/190906/
+    - assets/article_imgs/190923/
+    - assets/article_imgs/191023/
+    - assets/article_imgs/191203/
+    - assets/article_imgs/200902/
     - assets/data/
     - assets/data/posts/

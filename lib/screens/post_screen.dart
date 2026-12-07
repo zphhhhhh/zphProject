@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart' hide NavigationBar;
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../data/post_repository.dart';
 import '../models/post.dart';
-import '../widgets/navigation_bar.dart';
+import '../widgets/navigation_bar.dart' show StatusBarSpacer;
 
 /// 文章页：正文来自 assets/data/posts/<slug>.md（经 [PostRepository] 异步读取），
 /// “喜欢/打赏”按钮保留原交互（点赞弹提示）。
@@ -50,10 +51,12 @@ class _PostScreenState extends State<PostScreen> {
         ),
         child: Column(
           children: [
-            const NavigationBar(),
+            const StatusBarSpacer(),
             Expanded(
               // ListView 占满全宽,滚动条贴屏幕右缘;宽度约束放在内容层。
-              child: FutureBuilder<_Article?>(
+              child: SafeArea(
+                top: false,
+                child: FutureBuilder<_Article?>(
                 future: _articleFuture,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
@@ -189,6 +192,44 @@ class _PostScreenState extends State<PostScreen> {
                                   child: SelectionArea(
                                     child: MarkdownBody(
                                       data: content,
+                                      // /assets/... 是 Flutter 本地资源,不能当网络图请求;
+                                      // http/https 的远程图片保持网络加载。
+                                      imageBuilder: (uri, title, alt) {
+                                        if (uri.hasScheme &&
+                                            (uri.scheme == 'http' ||
+                                                uri.scheme == 'https')) {
+                                          return Image.network(uri.toString());
+                                        }
+                                        var path = uri.path;
+                                        if (path.startsWith('/')) {
+                                          path = path.substring(1);
+                                        }
+                                        return Image.asset(
+                                          path,
+                                          fit: BoxFit.contain,
+                                          errorBuilder: (_, __, ___) => Text(
+                                            '[图片加载失败: $path]',
+                                            style: const TextStyle(
+                                                color: Colors.white54,
+                                                fontSize: 13),
+                                          ),
+                                        );
+                                      },
+                                      // 点击正文超链接:在系统浏览器 / 新标签页打开
+                                      onTapLink: (text, href, title) async {
+                                        if (href == null || href.isEmpty) return;
+                                        final uri = Uri.tryParse(href);
+                                        final ok = uri != null &&
+                                            await canLaunchUrl(uri);
+                                        if (ok) {
+                                          await launchUrl(uri,
+                                              mode: LaunchMode.externalApplication);
+                                        } else if (context.mounted) {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            SnackBar(content: Text('无法打开链接：$href')),
+                                          );
+                                        }
+                                      },
                                       styleSheet: MarkdownStyleSheet(
                                         p: const TextStyle(
                                             color: Color(0xF0FFFFFF),
@@ -281,10 +322,11 @@ class _PostScreenState extends State<PostScreen> {
                 },
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
+    ),
+  );
   }
 }
 

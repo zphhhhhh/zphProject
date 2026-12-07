@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart' hide NavigationBar;
 import '../data/post_repository.dart';
 import '../models/post.dart';
-import '../widgets/navigation_bar.dart';
+import '../widgets/navigation_bar.dart' show NavigationBar, StatusBarSpacer;
 
 /// 列表页：全平台自适应，宽屏时两列/三列网格，手机单列。
 /// 数据从 [PostRepository] 异步加载，加载失败时提供重试。
@@ -44,44 +44,48 @@ class _ListScreenState extends State<ListScreen> {
         ),
         child: Column(
           children: [
+            const StatusBarSpacer(),
             const NavigationBar(),
             Expanded(
-              child: FutureBuilder<List<PostEntry>>(
-                future: _future,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  if (snapshot.hasError) {
-                    return _ErrorState(
-                      message: '加载文章列表失败：${snapshot.error}',
-                      onRetry: _retry,
-                    );
-                  }
-                  final posts = snapshot.data ?? const <PostEntry>[];
-                  if (posts.isEmpty) {
-                    return const Center(child: Text('暂时没有文章'));
-                  }
-                  return ListView.builder(
-                    padding: const EdgeInsets.symmetric(vertical: 24),
-                    itemCount: (posts.length / columns).ceil(),
-                    itemBuilder: (context, row) {
-                      // 注意不能用 CrossAxisAlignment.stretch：ListView 的垂直约束
-                      // 是无限的，stretch 需要有限高度会直接抛异常。卡片用自然高度。
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: List.generate(columns, (col) {
-                          final index = row * columns + col;
-                          if (index >= posts.length) {
-                            return const Expanded(child: SizedBox.shrink());
-                          }
-                          return Expanded(
-                              child: _PostCard(post: posts[index].post));
-                        }),
+              child: SafeArea(
+                top: false,
+                child: FutureBuilder<List<PostEntry>>(
+                  future: _future,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    if (snapshot.hasError) {
+                      return _ErrorState(
+                        message: '加载文章列表失败：${snapshot.error}',
+                        onRetry: _retry,
                       );
-                    },
-                  );
-                },
+                    }
+                    final posts = snapshot.data ?? const <PostEntry>[];
+                    if (posts.isEmpty) {
+                      return const Center(child: Text('暂时没有文章'));
+                    }
+                    return ListView.builder(
+                      padding: const EdgeInsets.symmetric(vertical: 24),
+                      itemCount: (posts.length / columns).ceil(),
+                      itemBuilder: (context, row) {
+                        // 注意不能用 CrossAxisAlignment.stretch：ListView 的垂直约束
+                        // 是无限的，stretch 需要有限高度会直接抛异常。卡片用自然高度。
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: List.generate(columns, (col) {
+                            final index = row * columns + col;
+                            if (index >= posts.length) {
+                              return const Expanded(child: SizedBox.shrink());
+                            }
+                            return Expanded(
+                                child: _PostCard(post: posts[index].post));
+                          }),
+                        );
+                      },
+                    );
+                  },
+                ),
               ),
             ),
           ],

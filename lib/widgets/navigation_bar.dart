@@ -1,5 +1,18 @@
 import 'package:flutter/material.dart';
 
+/// 刘海屏 / 状态栏区域：用和导航栏相同的底色填满，避免断层。
+class StatusBarSpacer extends StatelessWidget {
+  const StatusBarSpacer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: const Color(0xFF2C2F33),
+      height: MediaQuery.paddingOf(context).top,
+    );
+  }
+}
+
 /// 对应原项目的 navigation-bar 组件：点击 Logo 回首页，右侧“关于”入口。
 class NavigationBar extends StatelessWidget {
   final String title;
