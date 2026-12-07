@@ -21,3 +21,5 @@ flutter:
   assets:
     - assets/
     - assets/article_imgs/
+    - assets/data/
+    - assets/data/posts/

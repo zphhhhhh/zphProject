@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:zph_project/data/posts.dart';
+import 'package:zph_project/data/post_repository.dart';
 import 'package:zph_project/screens/home_screen.dart';
 import 'package:zph_project/screens/list_screen.dart';
 import 'package:zph_project/screens/post_screen.dart';
@@ -9,6 +9,9 @@ void main() => runApp(const BlogApp());
 
 class BlogApp extends StatelessWidget {
   const BlogApp({super.key});
+
+  /// 全局数据仓库实例（内存缓存跨页面共享）。
+  static final PostRepository repository = PostRepository();
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +29,7 @@ class BlogApp extends StatelessWidget {
       initialRoute: '/',
       routes: {
         '/': (_) => const HomeScreen(),
-        '/lists': (_) => ListScreen(posts: samplePosts),
+        '/lists': (_) => ListScreen(repository: repository),
         '/about': (_) => const AboutScreen(),
       },
       onGenerateRoute: (settings) {
@@ -42,7 +45,7 @@ class BlogApp extends StatelessWidget {
           }
           return MaterialPageRoute(
             // uri.queryParameters 的值已是解码后的原文,不要再 decode 一次
-            builder: (_) => PostScreen(title: title),
+            builder: (_) => PostScreen(title: title, repository: repository),
           );
         }
         return null;

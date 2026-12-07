@@ -1,5 +1,7 @@
-/// 文章元数据（对应原 JS 项目中的 postslist 表 / Markdown front-matter）
+/// 文章元数据（对应 assets/data/posts.json 中的一条记录）。
 class Post {
+  /// 稳定标识，用于关联 Markdown 正文文件。
+  final String slug;
   final String title;
   final DateTime createdAt;
   final DateTime? updatedAt;
@@ -9,6 +11,7 @@ class Post {
   final List<String> tags;
 
   const Post({
+    this.slug = '',
     required this.title,
     required this.createdAt,
     this.updatedAt,
