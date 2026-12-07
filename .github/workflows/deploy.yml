@@ -26,8 +26,8 @@ jobs:
 
       - run: flutter pub get
 
-      # 仓库名 zph_project 对应 base-href /zph_project/
-      - run: flutter build web --release --base-href="/zph_project/"
+      # GitHub Pages 项目站点路径为仓库名 zphProject（区分大小写）
+      - run: flutter build web --release --base-href="/zphProject/"
 
       - uses: actions/upload-pages-artifact@v3
         with:

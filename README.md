@@ -33,12 +33,12 @@ assets/article_imgs/        文章配图
 ```bash
 flutter pub get
 flutter run          # 桌面/移动端
-flutter build web --release --base-href="/zph_project/"   # Web
+flutter build web --release --base-href="/zphProject/"   # Web
 ```
 
 ## 部署
 
-推送到 `main` 分支后，GitHub Actions 会自动构建 Web 版并发布到 GitHub Pages（仓库名对应 base-href `/zph_project/`）。
+推送到 `main` 分支后，GitHub Actions 会自动构建 Web 版并发布到 GitHub Pages，在线地址：<https://zphhhhhh.github.io/zphProject/>（base-href `/zphProject/` 对应仓库名，区分大小写）。
 
 ## 后续计划
 
